@@ -1,0 +1,13 @@
+{
+  "name": "@shopify/theme-check-browser",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "author": "CP Clermont <@charlespwd>",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -b tsconfig.build.json"
+  },
+  "dependencies": {
+    "@shopify/theme-check-common": "1.0.0"
+  }
+}
