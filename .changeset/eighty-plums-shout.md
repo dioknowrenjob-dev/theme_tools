@@ -4,4 +4,4 @@
 '@shopify/theme-check-node': minor
 ---
 
-Add UnusedAssign
+Add `UnusedAssign`
