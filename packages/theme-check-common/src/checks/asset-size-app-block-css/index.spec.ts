@@ -45,7 +45,7 @@ describe('Module: AssetSizeAppBlockCSS', () => {
 
     expect(offenses).toHaveLength(1);
     expect(offenses[0]).toMatchObject({
-      message: 'The CSS file size exceeds the configured threshold.',
+      message: "The file size for 'app.css' exceeds the configured threshold.",
       absolutePath: '/blocks/app.liquid',
       start: { index: 51 },
       end: { index: 57 },
@@ -72,5 +72,19 @@ describe('Module: AssetSizeAppBlockCSS', () => {
       start: { index: 57 },
       end: { index: 71 },
     });
+  });
+
+  it('should not report an offense if the schema is malformed JSON', async () => {
+    const extensionFiles: MockTheme = {
+      'blocks/app.liquid': `
+        {% schema %}
+        {
+          "stylesheet": "app.css",
+        {% endschema %}
+      `,
+    };
+
+    const offenses = await check(extensionFiles, [AssetSizeAppBlockCSS]);
+    expect(offenses).toHaveLength(0);
   });
 });
