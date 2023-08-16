@@ -5,16 +5,20 @@ import { render } from '../../completions/providers/common';
 import { BaseHoverProvider } from '../BaseHoverProvider';
 
 export class LiquidTagHoverProvider implements BaseHoverProvider {
-  constructor(public themeDocset: ThemeDocset) { }
+  constructor(public themeDocset: ThemeDocset) {}
 
-  async hover(params: HoverParams, currentNode: LiquidHtmlNode, ancestors: LiquidHtmlNode[]): Promise<Hover | null> {
+  async hover(
+    _params: HoverParams,
+    currentNode: LiquidHtmlNode,
+    _ancestors: LiquidHtmlNode[],
+  ): Promise<Hover | null> {
     if (currentNode.type !== NodeTypes.LiquidTag && currentNode.type !== NodeTypes.LiquidBranch) {
       return null;
     }
 
     const name = currentNode.name;
     const entries = await this.themeDocset.tags();
-    const entry = entries.find(entry => entry.name === name);
+    const entry = entries.find((entry) => entry.name === name);
     if (!entry) {
       return null;
     }
