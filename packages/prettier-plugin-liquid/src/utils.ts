@@ -1,4 +1,4 @@
-import { Position } from '~/types';
+import { Position } from '@shopify/liquid-html-parser';
 
 export function assertNever(x: never): never {
   throw new Error(`Unexpected object: ${(x as any).type}`);
