@@ -3,7 +3,6 @@
     <img src="https://github.com/Shopify/theme-check-vscode/blob/main/images/shopify_glyph.png?raw=true" alt="logo" width="141" height="160">
   <br>
   Liquid Language Server
-  <br>
 </h1>
 
 <a href="https://buildkite.com/shopify/liquid-language-server"><img src="https://badge.buildkite.com/6bf30fa49aa5caf63d4033a6dd125b2d0dd158097f185e20ef.svg?branch=main" alt="Build status"></a> 
