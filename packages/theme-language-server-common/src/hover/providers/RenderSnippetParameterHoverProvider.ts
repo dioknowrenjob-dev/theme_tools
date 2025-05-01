@@ -22,18 +22,14 @@ export class RenderSnippetParameterHoverProvider implements BaseHoverProvider {
       return null;
     }
 
-    const snippetDefinition = await this.getDocDefinitionForURI(
+    const docDefinition = await this.getDocDefinitionForURI(
       params.textDocument.uri,
       'snippets',
       parentNode.snippet.value,
     );
 
-    if (!snippetDefinition?.liquidDoc?.parameters?.length) {
-      return null;
-    }
-
     const paramName = currentNode.name;
-    const hoveredParameter = snippetDefinition.liquidDoc.parameters.find(
+    const hoveredParameter = docDefinition?.liquidDoc?.parameters?.find(
       (parameter) => parameter.name === paramName,
     );
 
