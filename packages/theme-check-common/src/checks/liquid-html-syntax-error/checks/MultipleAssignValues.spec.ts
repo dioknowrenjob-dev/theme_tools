@@ -16,7 +16,7 @@ vi.mock('@shopify/liquid-html-parser', async (importOriginal) => {
   };
 });
 
-describe('detectTrailingAssignValue', async () => {
+describe('detectMultipleAssignValues', async () => {
   it('should not report when there are no trailing values', async () => {
     const testCases = [`{% assign foo = '123' %}`, `{% assign foo = '123' | upcase %}`];
 
