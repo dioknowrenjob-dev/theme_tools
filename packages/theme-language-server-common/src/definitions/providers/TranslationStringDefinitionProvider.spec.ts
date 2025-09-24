@@ -25,15 +25,19 @@ describe('Module: TranslationStringDefinitionProvider', () => {
 
     const uri = 'file:///locales/en.default.json';
     const sourceCode = toSourceCode(uri, translationFileContents) as JSONSourceCode;
+    const textDocument = TextDocument.create(uri, sourceCode.type, 1, sourceCode.source);
     mockGetDefaultLocaleSourceCode = async (_uri: string): Promise<AugmentedJsonSourceCode> => {
-      const textDocument = TextDocument.create(uri, sourceCode.type, 1, sourceCode.source);
       return {
         ...sourceCode,
         textDocument,
       };
     };
 
-    provider = new DefinitionProvider(documentManager, mockGetDefaultLocaleSourceCode);
+    provider = new DefinitionProvider(
+      documentManager,
+      mockGetDefaultLocaleSourceCode,
+      async () => null,
+    );
   });
 
   it('finds the definition of existing translation keys', async () => {
